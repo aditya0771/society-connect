@@ -35,6 +35,15 @@ jobs:
       - name: Run automated tests
         run: flutter test
 
+      - name: Sync Gradle wrapper & settings from installed Flutter SDK
+        run: |
+          flutter create --platforms=android --org com.societyconnect --project-name society_connect /tmp/sc_tpl
+          cp -r /tmp/sc_tpl/android/gradle android/
+          cp /tmp/sc_tpl/android/gradlew android/
+          cp /tmp/sc_tpl/android/gradlew.bat android/
+          cp /tmp/sc_tpl/android/settings.gradle.kts android/
+          chmod +x android/gradlew
+
       - name: Build release APK
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
