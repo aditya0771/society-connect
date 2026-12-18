@@ -1,0 +1,4 @@
+-keep class io.flutter.** { *; }
+-keep class com.societyconnect.app.** { *; }
+-dontwarn javax.annotation.**
+-dontwarn org.conscrypt.**
