@@ -50,18 +50,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/guard', builder: (_, __) => const GuardShellScreen()),
       GoRoute(
         path: '/unassigned',
-        builder: (ctx, __) => _UnassignedRoleScreen(ref: ref),
+        builder: (ctx, __) => const _UnassignedRoleScreen(),
       ),
     ],
   );
 });
 
-class _UnassignedRoleScreen extends StatelessWidget {
-  const _UnassignedRoleScreen({required this.ref});
-  final Ref ref;
+class _UnassignedRoleScreen extends ConsumerWidget {
+  const _UnassignedRoleScreen();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(title: const Text('SocietyConnect')),
       body: Center(

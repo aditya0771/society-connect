@@ -89,10 +89,10 @@ class _SuperAdminDashboardTab extends StatelessWidget {
           crossAxisSpacing: 12,
           childAspectRatio: 1.35,
           children: [
-            StatCard(title: 'Total Societies', value: '${(data[0] as List).length}', icon: Icons.apartment),
-            StatCard(title: 'Registered Users', value: '${(data[1] as List).length}', icon: Icons.people),
-            StatCard(title: 'Total Flats', value: '${(data[2] as List).length}', icon: Icons.home_work),
-            StatCard(title: 'Audit Trail Events', value: '${(data[3] as List).length}', icon: Icons.security),
+            StatCard(title: 'Total Societies', value: '${(data[0] as List<dynamic>).length}', icon: Icons.apartment),
+            StatCard(title: 'Registered Users', value: '${(data[1] as List<dynamic>).length}', icon: Icons.people),
+            StatCard(title: 'Total Flats', value: '${(data[2] as List<dynamic>).length}', icon: Icons.home_work),
+            StatCard(title: 'Audit Trail Events', value: '${(data[3] as List<dynamic>).length}', icon: Icons.security),
           ],
         );
       },

@@ -17,7 +17,7 @@ class MaintenanceRepository {
       if (flatId != null) query = query.eq('flat_id', flatId);
       if (status != null) query = query.eq('status', status);
       final res = await query.order('billing_month', ascending: false);
-      return List<Map<String, dynamic>>.from(res as List);
+      return List<Map<String, dynamic>>.from(res as List<dynamic>);
     } catch (e) {
       throw ErrorMapper.map(e);
     }
@@ -161,7 +161,7 @@ class MaintenanceRepository {
           .eq('society_id', societyId);
       if (flatId != null) q = q.eq('flat_id', flatId);
       final res = await q.order('payment_date', ascending: false);
-      return List<Map<String, dynamic>>.from(res as List);
+      return List<Map<String, dynamic>>.from(res as List<dynamic>);
     } catch (e) {
       throw ErrorMapper.map(e);
     }
@@ -178,7 +178,7 @@ class MaintenanceRepository {
           .eq('society_id', societyId);
       if (tenantUserId != null) q = q.eq('tenant_user_id', tenantUserId);
       final res = await q.order('payment_date', ascending: false);
-      return List<Map<String, dynamic>>.from(res as List);
+      return List<Map<String, dynamic>>.from(res as List<dynamic>);
     } catch (e) {
       throw ErrorMapper.map(e);
     }

@@ -51,7 +51,10 @@ class PaymentService {
       final msg = data is Map<String, dynamic>
           ? (data['message'] ?? data['error'] ?? 'Failed to initialize payment')
           : 'Failed to initialize payment';
-      throw AppException(msg.toString(), code: data is Map ? data['code']?.toString() : null);
+      throw AppException(
+        msg.toString(),
+        code: data is Map<dynamic, dynamic> ? data['code']?.toString() : null,
+      );
     }
 
     return PaymentOrderResult(

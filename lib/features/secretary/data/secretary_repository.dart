@@ -10,7 +10,7 @@ class SecretaryRepository {
         'get_secretary_dashboard_stats',
         params: {'p_society_id': societyId},
       );
-      return Map<String, dynamic>.from(res as Map);
+      return Map<String, dynamic>.from(res as Map<dynamic, dynamic>);
     } catch (e) {
       throw ErrorMapper.map(e);
     }
@@ -23,7 +23,7 @@ class SecretaryRepository {
         .eq('society_id', societyId)
         .isFilter('deleted_at', null)
         .order('flat_number');
-    return List<Map<String, dynamic>>.from(res as List);
+    return List<Map<String, dynamic>>.from(res as List<dynamic>);
   }
 
   Future<List<Map<String, dynamic>>> fetchSocietyMembers(String societyId) async {
@@ -32,7 +32,7 @@ class SecretaryRepository {
         .select('id, role, is_active, granted_at, users(id, full_name, email, phone, avatar_url, is_active)')
         .eq('society_id', societyId)
         .order('granted_at', ascending: false);
-    return List<Map<String, dynamic>>.from(res as List);
+    return List<Map<String, dynamic>>.from(res as List<dynamic>);
   }
 
   Future<void> addBuilding({
@@ -114,7 +114,7 @@ class SecretaryRepository {
       if (response.status != 200) {
         throw AppException(response.data?['error']?.toString() ?? 'Bulk import error');
       }
-      return Map<String, dynamic>.from(response.data as Map);
+      return Map<String, dynamic>.from(response.data as Map<dynamic, dynamic>);
     } catch (e) {
       throw ErrorMapper.map(e);
     }
@@ -126,6 +126,6 @@ class SecretaryRepository {
         .select('*')
         .eq('society_id', societyId)
         .order('created_at', ascending: false);
-    return List<Map<String, dynamic>>.from(res as List);
+    return List<Map<String, dynamic>>.from(res as List<dynamic>);
   }
 }

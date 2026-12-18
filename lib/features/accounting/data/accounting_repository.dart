@@ -100,7 +100,7 @@ class AccountingRepository {
         .select('*')
         .eq('society_id', societyId)
         .order('code');
-    return List<Map<String, dynamic>>.from(res as List);
+    return List<Map<String, dynamic>>.from(res as List<dynamic>);
   }
 
   Future<List<Map<String, dynamic>>> fetchJournalEntries(String societyId) async {
@@ -109,7 +109,7 @@ class AccountingRepository {
         .select('*, journal_entry_lines(*, ledger_accounts(code, name))')
         .eq('society_id', societyId)
         .order('entry_date', ascending: false);
-    return List<Map<String, dynamic>>.from(res as List);
+    return List<Map<String, dynamic>>.from(res as List<dynamic>);
   }
 
   Future<List<Map<String, dynamic>>> fetchExpenses(String societyId) async {
@@ -118,7 +118,7 @@ class AccountingRepository {
         .select('*, vendors(name)')
         .eq('society_id', societyId)
         .order('expense_date', ascending: false);
-    return List<Map<String, dynamic>>.from(res as List);
+    return List<Map<String, dynamic>>.from(res as List<dynamic>);
   }
 
   Future<List<Map<String, dynamic>>> fetchIncomeEntries(String societyId) async {
@@ -127,7 +127,7 @@ class AccountingRepository {
         .select('*')
         .eq('society_id', societyId)
         .order('income_date', ascending: false);
-    return List<Map<String, dynamic>>.from(res as List);
+    return List<Map<String, dynamic>>.from(res as List<dynamic>);
   }
 
   Future<void> createExpenseVoucher({
