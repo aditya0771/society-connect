@@ -53,7 +53,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           await SupabaseService.client
                               .from('notifications')
                               .update({'is_read': true, 'read_at': DateTime.now().toUtc().toIso8601String()})
-                              .eq('id', n['id']);
+                              .eq('id', n['id'] as String);
                           setState(() {});
                         },
                       ),

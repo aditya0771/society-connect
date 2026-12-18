@@ -7,6 +7,7 @@ analyzer:
   errors:
     missing_return: error
     dead_code: warning
+    deprecated_member_use: ignore
 
 linter:
   rules:

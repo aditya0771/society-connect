@@ -190,7 +190,7 @@ class _VisitorsScreenState extends State<VisitorsScreen> {
                                         await SupabaseService.client.from('visitors').update({
                                           'status': 'checked_in',
                                           'entry_at': DateTime.now().toUtc().toIso8601String(),
-                                        }).eq('id', v['id']);
+                                        }).eq('id', v['id'] as String);
                                         setState(() {});
                                       },
                                       child: const Text('Entry'),
@@ -201,7 +201,7 @@ class _VisitorsScreenState extends State<VisitorsScreen> {
                                         await SupabaseService.client.from('visitors').update({
                                           'status': 'checked_out',
                                           'exit_at': DateTime.now().toUtc().toIso8601String(),
-                                        }).eq('id', v['id']);
+                                        }).eq('id', v['id'] as String);
                                         setState(() {});
                                       },
                                       child: const Text('Exit'),

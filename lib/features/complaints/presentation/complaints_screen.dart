@@ -150,7 +150,7 @@ class _ComplaintsScreenState extends State<ComplaintsScreen> {
                             await SupabaseService.client
                                 .from('complaints')
                                 .update({'status': next})
-                                .eq('id', c['id']);
+                                .eq('id', c['id'] as String);
                             setState(() {});
                           },
                         )

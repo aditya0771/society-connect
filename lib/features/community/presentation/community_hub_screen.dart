@@ -128,6 +128,7 @@ class _CommunityHubScreenState extends State<CommunityHubScreen> {
                                   title: Text(o['option_text'] as String),
                                   trailing: OutlinedButton(
                                     onPressed: () async {
+                                      final messenger = ScaffoldMessenger.of(context);
                                       final uid = SupabaseService.client.auth.currentUser!.id;
                                       await SupabaseService.client.from('poll_votes').upsert({
                                         'society_id': widget.societyId,
@@ -137,7 +138,7 @@ class _CommunityHubScreenState extends State<CommunityHubScreen> {
                                         'flat_id': widget.flatId,
                                       });
                                       if (mounted) {
-                                        ScaffoldMessenger.of(context).showSnackBar(
+                                        messenger.showSnackBar(
                                           const SnackBar(content: Text('Vote recorded!')),
                                         );
                                       }
