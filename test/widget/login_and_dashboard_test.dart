@@ -20,6 +20,7 @@ void main() {
     expect(find.text('Mobile OTP'), findsOneWidget);
     expect(find.text('Continue with Google / Gmail'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Mobile OTP'));
     await tester.tap(find.text('Mobile OTP'));
     await tester.pumpAndSettle();
     expect(find.text('Indian Mobile Number'), findsOneWidget);

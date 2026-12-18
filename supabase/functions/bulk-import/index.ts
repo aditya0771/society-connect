@@ -59,6 +59,8 @@ serve(async (req: Request) => {
 
     const errors: Array<{ row_number: number; field_name: string; error_message: string; raw_row: Record<string, unknown> }> = [];
     const seenKeys = new Set<string>();
+    const seenPhones = new Set<string>();
+    const seenEmails = new Set<string>();
     const validRows: Array<Record<string, unknown>> = [];
 
     body.rows.forEach((rawRow, idx) => {
@@ -124,12 +126,16 @@ serve(async (req: Request) => {
           errors.push({ row_number: rowNum, field_name: 'email', error_message: 'Invalid email address format', raw_row: rawRow });
           return;
         }
-        const dupKey = `${mobile}|${email}`;
-        if (seenKeys.has(dupKey)) {
-          errors.push({ row_number: rowNum, field_name: 'phone', error_message: 'Duplicate member phone/email in file', raw_row: rawRow });
+        if (seenPhones.has(mobile)) {
+          errors.push({ row_number: rowNum, field_name: 'phone', error_message: 'Duplicate member mobile number in file', raw_row: rawRow });
           return;
         }
-        seenKeys.add(dupKey);
+        if (email && seenEmails.has(email)) {
+          errors.push({ row_number: rowNum, field_name: 'email', error_message: 'Duplicate member email in file', raw_row: rawRow });
+          return;
+        }
+        seenPhones.add(mobile);
+        if (email) seenEmails.add(email);
         validRows.push({ ...mapped, full_name: fullName, email: email || null, phone: mobile });
       }
     });

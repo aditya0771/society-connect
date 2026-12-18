@@ -270,8 +270,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
                                               : null,
                                         ),
                                         const SizedBox(height: 8),
-                                        Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        Wrap(
+                                          alignment: WrapAlignment.spaceBetween,
+                                          crossAxisAlignment: WrapCrossAlignment.center,
                                           children: [
                                             TextButton(
                                               onPressed: _loading ? null : _forgotPassword,
@@ -341,7 +342,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
                           OutlinedButton.icon(
                             onPressed: _loading ? null : _googleSignIn,
                             icon: const Icon(Icons.g_mobiledata, size: 28),
-                            label: const Text('Continue with Google / Gmail'),
+                            label: const Text(
+                              'Continue with Google / Gmail',
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                         ],
                       ),

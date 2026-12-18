@@ -61,8 +61,8 @@ class ExcelService {
   }) {
     final ext = extension.toLowerCase();
     if (ext == 'csv') {
-      final text = utf8.decode(bytes, allowMalformed: true);
-      final table = const CsvToListConverter(eol: '\n').convert(text);
+      final text = utf8.decode(bytes, allowMalformed: true).replaceAll('\r\n', '\n').replaceAll('\r', '\n');
+      final table = const CsvToListConverter(eol: '\n', shouldParseNumbers: false).convert(text);
       if (table.isEmpty) return const ParsedImportSheet(headers: [], rows: []);
       final headers = table.first.map((e) => e.toString().trim()).toList();
       final rows = <Map<String, dynamic>>[];
@@ -109,6 +109,8 @@ class ExcelService {
   }) {
     final errors = <ImportValidationError>[];
     final seen = <String>{};
+    final seenPhones = <String>{};
+    final seenEmails = <String>{};
 
     for (var i = 0; i < rows.length; i++) {
       final rowNum = i + 1;
@@ -157,9 +159,11 @@ class ExcelService {
         if (email.isNotEmpty && Validators.email(email) != null) {
           errors.add(ImportValidationError(rowNumber: rowNum, fieldName: 'email', message: 'Invalid email address', rawRow: raw));
         }
-        final key = '${Validators.normalizeIndianMobile(phone) ?? phone}|${email.toLowerCase()}';
-        if (!seen.add(key)) {
-          errors.add(ImportValidationError(rowNumber: rowNum, fieldName: 'phone', message: 'Duplicate phone/email in file', rawRow: raw));
+        final normPhone = Validators.normalizeIndianMobile(phone);
+        if (normPhone != null && !seenPhones.add(normPhone)) {
+          errors.add(ImportValidationError(rowNumber: rowNum, fieldName: 'phone', message: 'Duplicate mobile number in file', rawRow: raw));
+        } else if (email.isNotEmpty && Validators.email(email) == null && !seenEmails.add(email.toLowerCase())) {
+          errors.add(ImportValidationError(rowNumber: rowNum, fieldName: 'email', message: 'Duplicate email address in file', rawRow: raw));
         }
       }
     }
